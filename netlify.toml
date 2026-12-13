@@ -6,12 +6,10 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# API routes first: /api/wrap -> netlify/functions/wrap.mjs (config.path also maps it)
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-  force = true
+# API routes are served by each function's `config.path` (/api/wrap, /api/wall,
+# /api/kudos). Do NOT add an /api/* -> /.netlify/functions/:splat rewrite: a forced
+# redirect shadows the config.path routes and /.netlify/functions/<name> 404s for
+# path-mapped v2 functions.
 
 # SPA fallback for /w/:slug share links and client routing
 [[redirects]]
