@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #070a12;
+  color: #eef2f8;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+::selection {
+  background: #00c7b7;
+  color: #070a12;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-4vh) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  92% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  100% {
+    transform: translateY(104vh) translateX(3vw);
+    opacity: 0;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes shimmerBar {
+  from {
+    width: 4%;
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.story-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.story-scroll::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+}

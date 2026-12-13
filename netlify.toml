@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# API routes first: /api/wrap -> netlify/functions/wrap.mjs (config.path also maps it)
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
+
+# SPA fallback for /w/:slug share links and client routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
